@@ -1,0 +1,1113 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>BOUTIQUE MODA & ESTILO</title>
+
+<script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
+
+<style>
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: #080b14;
+    color: #f8fafc;
+}
+
+/* ================= LOGIN ================= */
+
+#login {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.login-box {
+    width: 430px;
+    padding: 50px;
+    background: #111827;
+    border-radius: 12px;
+    box-shadow: 0 20px 60px #0008;
+}
+
+.logo {
+    text-align: center;
+    font-size: 60px;
+}
+
+.login-box h1 {
+    text-align: center;
+    font-size: 25px;
+}
+
+.login-box p {
+    text-align: center;
+    color: #94a3b8;
+    font-size: 11px;
+}
+
+.login-box input {
+    width: 100%;
+    margin: 8px 0 18px;
+    padding: 13px;
+    background: #0b1220;
+    color: white;
+    border: 1px solid #263244;
+    border-radius: 6px;
+}
+
+.login-box button {
+    width: 100%;
+    padding: 13px;
+    border: none;
+    border-radius: 6px;
+    background: #eab308;
+    color: #111827;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* ================= APP ================= */
+
+#app {
+    display: none;
+}
+
+.sidebar {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 250px;
+    height: 100vh;
+    background: #0d121f;
+    overflow-y: auto;
+}
+
+.sidebar-logo {
+    text-align: center;
+    font-size: 42px;
+    padding-top: 20px;
+}
+
+.store {
+    text-align: center;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.role {
+    text-align: center;
+    color: #94a3b8;
+    font-size: 10px;
+    margin-bottom: 20px;
+}
+
+.menu {
+    width: 100%;
+    padding: 13px 18px;
+    border: none;
+    background: transparent;
+    color: #cbd5e1;
+    text-align: left;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.menu:hover {
+    background: #182233;
+    color: white;
+}
+
+.logout {
+    position: absolute;
+    bottom: 10px;
+    color: #eab308;
+}
+
+/* ================= CONTENIDO ================= */
+
+.content {
+    margin-left: 250px;
+    padding: 30px;
+}
+
+.title {
+    font-size: 30px;
+    color: #eab308;
+    font-weight: bold;
+}
+
+.card {
+    background: #111827;
+    padding: 20px;
+    border-radius: 10px;
+    margin-top: 20px;
+}
+
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.btn {
+    padding: 11px 18px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.add {
+    background: #eab308;
+    color: #111827;
+}
+
+.pdf {
+    background: #dc2626;
+    color: white;
+}
+
+.excel {
+    background: #16a34a;
+    color: white;
+}
+
+.whatsapp {
+    background: #25d366;
+    color: white;
+}
+
+.search {
+    width: 100%;
+    padding: 12px;
+    background: #0b1220;
+    color: white;
+    border: 1px solid #263244;
+    border-radius: 6px;
+    margin-bottom: 20px;
+}
+
+/* ================= TABLA ================= */
+
+.table-container {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th {
+    background: #0d121f;
+    padding: 12px;
+    text-align: left;
+}
+
+td {
+    padding: 11px;
+    border-bottom: 1px solid #263244;
+}
+
+tr:hover {
+    background: #182233;
+}
+
+/* ================= MOVIL ================= */
+
+@media(max-width:800px) {
+
+    .sidebar {
+        width: 200px;
+    }
+
+    .content {
+        margin-left: 200px;
+        padding: 15px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+
+<!-- =====================================================
+LOGIN
+===================================================== -->
+
+<div id="login">
+
+<div class="login-box">
+
+<div class="logo">👗</div>
+
+<h1>BOUTIQUE MODA & ESTILO</h1>
+
+<p>
+SISTEMA DE VENTAS • INVENTARIO • COMPRAS
+</p>
+
+<label>Usuario</label>
+
+<input
+    id="usuario"
+    type="text"
+    placeholder="Usuario"
+>
+
+<label>Contraseña</label>
+
+<input
+    id="password"
+    type="password"
+    placeholder="Contraseña"
+>
+
+<button onclick="entrar()">
+INICIAR SESIÓN
+</button>
+
+<p>
+admin / admin123
+<br>
+cajero / cajero123
+</p>
+
+</div>
+
+</div>
+
+
+<!-- =====================================================
+APLICACIÓN
+===================================================== -->
+
+<div id="app">
+
+<aside class="sidebar">
+
+<div class="sidebar-logo">
+👗
+</div>
+
+<div class="store">
+TIENDA DE ROPA
+</div>
+
+<div
+    id="rol"
+    class="role"
+>
+ADMIN
+</div>
+
+
+<button
+    class="menu"
+    onclick="inicio()"
+>
+⌂ Dashboard
+</button>
+
+
+<button
+    class="menu"
+    onclick="modulo('Punto de venta')"
+>
+🛒 Punto de venta
+</button>
+
+
+<button
+    class="menu"
+    onclick="modulo('Productos')"
+>
+👗 Productos
+</button>
+
+
+<button
+    class="menu"
+    onclick="modulo('Inventario')"
+>
+📦 Inventario
+</button>
+
+
+<button
+    class="menu"
+    onclick="modulo('Compras')"
+>
+🚚 Compras
+</button>
+
+
+<button
+    class="menu"
+    onclick="modulo('Proveedores')"
+>
+🤝 Proveedores
+</button>
+
+
+<button
+    class="menu"
+    onclick="modulo('Clientes')"
+>
+👥 Clientes
+</button>
+
+
+<button
+    class="menu"
+    onclick="modulo('Empleados')"
+>
+♟ Empleados
+</button>
+
+
+<button
+    class="menu"
+    onclick="modulo('Caja')"
+>
+💰 Caja
+</button>
+
+
+<button
+    class="menu"
+    onclick="modulo('Reportes')"
+>
+📊 Reportes
+</button>
+
+
+<button
+    class="menu"
+    onclick="modulo('Configuración')"
+>
+⚙️ Configuración
+</button>
+
+
+<button
+    class="menu"
+    onclick="modulo('Usuarios')"
+>
+🔐 Usuarios
+</button>
+
+
+<button
+    class="menu logout"
+    onclick="salir()"
+>
+↪ CERRAR SESIÓN
+</button>
+
+</aside>
+
+
+<main class="content">
+
+<div id="contenido"></div>
+
+</main>
+
+</div>
+
+
+<script>
+
+/* =====================================================
+BASE DE DATOS LOCAL TEMPORAL
+===================================================== */
+
+let datos = {
+
+    Proveedores: [],
+
+    Clientes: [],
+
+    Empleados: [],
+
+    Productos: [],
+
+    Inventario: [],
+
+    Compras: [],
+
+    Ventas: [],
+
+    Caja: []
+
+};
+
+
+/* =====================================================
+CARGAR DATOS GUARDADOS
+===================================================== */
+
+function cargarDatos() {
+
+    Object.keys(datos).forEach(nombre => {
+
+        let guardado =
+            localStorage.getItem(nombre);
+
+        if (guardado) {
+
+            try {
+
+                datos[nombre] =
+                    JSON.parse(guardado);
+
+            } catch {
+
+                datos[nombre] = [];
+
+            }
+
+        }
+
+    });
+
+}
+
+
+/* =====================================================
+GUARDAR DATOS
+===================================================== */
+
+function guardar(nombre) {
+
+    localStorage.setItem(
+        nombre,
+        JSON.stringify(datos[nombre])
+    );
+
+}
+
+
+/* =====================================================
+LOGIN
+===================================================== */
+
+function entrar() {
+
+    let usuario =
+        document.getElementById("usuario").value.trim();
+
+    let password =
+        document.getElementById("password").value;
+
+
+    if (
+        usuario === "admin" &&
+        password === "admin123"
+    ) {
+
+        document.getElementById("rol")
+            .textContent = "ADMIN";
+
+        document.getElementById("login")
+            .style.display = "none";
+
+        document.getElementById("app")
+            .style.display = "block";
+
+        cargarDatos();
+
+        inicio();
+
+        return;
+    }
+
+
+    if (
+        usuario === "cajero" &&
+        password === "cajero123"
+    ) {
+
+        document.getElementById("rol")
+            .textContent = "CAJERO";
+
+        document.getElementById("login")
+            .style.display = "none";
+
+        document.getElementById("app")
+            .style.display = "block";
+
+        cargarDatos();
+
+        inicio();
+
+        return;
+    }
+
+
+    alert(
+        "Usuario o contraseña incorrectos."
+    );
+}
+
+
+/* =====================================================
+SALIR
+===================================================== */
+
+function salir() {
+
+    document.getElementById("app")
+        .style.display = "none";
+
+    document.getElementById("login")
+        .style.display = "flex";
+
+}
+
+
+/* =====================================================
+INICIO
+===================================================== */
+
+function inicio() {
+
+    document.getElementById("contenido").innerHTML = `
+
+        <div class="title">
+            BOUTIQUE MODA & ESTILO
+        </div>
+
+        <div class="card">
+
+            <h2>👋 Bienvenido</h2>
+
+            <p>
+            Sistema de administración de la tienda.
+            </p>
+
+            <p>
+            Selecciona una opción del menú.
+            </p>
+
+        </div>
+
+    `;
+}
+
+
+/* =====================================================
+MÓDULO
+===================================================== */
+
+function modulo(nombre) {
+
+    let especiales =
+        nombre === "Proveedores" ||
+        nombre === "Clientes" ||
+        nombre === "Empleados";
+
+
+    let botones = "";
+
+
+    if (especiales) {
+
+        botones = `
+
+            <button
+                class="btn add"
+                onclick="agregar('${nombre}')"
+            >
+                ➕ AGREGAR
+            </button>
+
+            <button
+                class="btn pdf"
+                onclick="pdf('${nombre}')"
+            >
+                📄 PDF
+            </button>
+
+            <button
+                class="btn excel"
+                onclick="excel('${nombre}')"
+            >
+                📊 EXCEL
+            </button>
+
+            <button
+                class="btn whatsapp"
+                onclick="whatsapp('${nombre}')"
+            >
+                📱 WHATSAPP
+            </button>
+
+        `;
+
+    }
+
+
+    document.getElementById("contenido").innerHTML = `
+
+        <div class="title">
+            ${nombre}
+        </div>
+
+        <div class="card">
+
+            <div class="actions">
+                ${botones}
+            </div>
+
+            ${
+                especiales
+                ?
+                `
+                <input
+                    id="buscar"
+                    class="search"
+                    placeholder="🔎 Buscar..."
+                    oninput="buscar('${nombre}')"
+                >
+                `
+                :
+                ""
+            }
+
+            <div
+                id="tabla"
+                class="table-container"
+            ></div>
+
+        </div>
+
+    `;
+
+
+    if (especiales) {
+
+        mostrarTabla(nombre);
+
+    } else {
+
+        document.getElementById("tabla")
+            .innerHTML = `
+
+                <h2>
+                    ${nombre}
+                </h2>
+
+                <p>
+                    Este módulo conserva su espacio
+                    para conectarlo con tus datos originales.
+                </p>
+
+            `;
+    }
+
+}
+
+
+/* =====================================================
+AGREGAR
+===================================================== */
+
+function agregar(nombre) {
+
+    let registro = {};
+
+
+    if (nombre === "Proveedores") {
+
+        registro = {
+
+            Empresa:
+                prompt("Empresa:"),
+
+            Contacto:
+                prompt("Contacto:"),
+
+            Telefono:
+                prompt("Teléfono:"),
+
+            Correo:
+                prompt("Correo:"),
+
+            Direccion:
+                prompt("Dirección:")
+
+        };
+
+    }
+
+
+    if (nombre === "Clientes") {
+
+        registro = {
+
+            Nombre:
+                prompt("Nombre:"),
+
+            Telefono:
+                prompt("Teléfono:"),
+
+            Correo:
+                prompt("Correo:"),
+
+            Direccion:
+                prompt("Dirección:")
+
+        };
+
+    }
+
+
+    if (nombre === "Empleados") {
+
+        registro = {
+
+            Nombre:
+                prompt("Nombre:"),
+
+            Telefono:
+                prompt("Teléfono:"),
+
+            Cargo:
+                prompt("Cargo:"),
+
+            Correo:
+                prompt("Correo:")
+
+        };
+
+    }
+
+
+    if (
+        !registro ||
+        Object.values(registro).some(
+            x => x === null
+        )
+    ) {
+
+        return;
+
+    }
+
+
+    datos[nombre].push(registro);
+
+    guardar(nombre);
+
+    mostrarTabla(nombre);
+
+}
+
+
+/* =====================================================
+TABLA
+===================================================== */
+
+function mostrarTabla(
+    nombre,
+    filtro = ""
+) {
+
+    let lista =
+        datos[nombre].filter(
+            elemento =>
+                JSON.stringify(elemento)
+                .toLowerCase()
+                .includes(
+                    filtro.toLowerCase()
+                )
+        );
+
+
+    if (!lista.length) {
+
+        document.getElementById("tabla")
+            .innerHTML =
+            "<p>No hay datos disponibles.</p>";
+
+        return;
+    }
+
+
+    let columnas =
+        Object.keys(lista[0]);
+
+
+    let html = `
+        <table>
+        <thead>
+        <tr>
+    `;
+
+
+    columnas.forEach(columna => {
+
+        html += `
+            <th>
+                ${columna}
+            </th>
+        `;
+
+    });
+
+
+    html += `
+        </tr>
+        </thead>
+        <tbody>
+    `;
+
+
+    lista.forEach(registro => {
+
+        html += "<tr>";
+
+
+        columnas.forEach(columna => {
+
+            html += `
+                <td>
+                    ${registro[columna] || ""}
+                </td>
+            `;
+
+        });
+
+
+        html += "</tr>";
+
+    });
+
+
+    html += `
+        </tbody>
+        </table>
+    `;
+
+
+    document.getElementById("tabla")
+        .innerHTML = html;
+
+}
+
+
+/* =====================================================
+BUSCAR
+===================================================== */
+
+function buscar(nombre) {
+
+    let texto =
+        document.getElementById("buscar")
+        .value;
+
+    mostrarTabla(
+        nombre,
+        texto
+    );
+
+}
+
+
+/* =====================================================
+EXCEL
+===================================================== */
+
+function excel(nombre) {
+
+    if (!datos[nombre].length) {
+
+        alert(
+            "No hay datos para exportar."
+        );
+
+        return;
+    }
+
+
+    let hoja =
+        XLSX.utils.json_to_sheet(
+            datos[nombre]
+        );
+
+
+    let libro =
+        XLSX.utils.book_new();
+
+
+    XLSX.utils.book_append_sheet(
+        libro,
+        hoja,
+        nombre
+    );
+
+
+    XLSX.writeFile(
+        libro,
+        nombre + ".xlsx"
+    );
+
+}
+
+
+/* =====================================================
+PDF
+===================================================== */
+
+function pdf(nombre) {
+
+    if (!datos[nombre].length) {
+
+        alert(
+            "No hay datos para crear el PDF."
+        );
+
+        return;
+    }
+
+
+    const {
+        jsPDF
+    } = window.jspdf;
+
+
+    let documento =
+        new jsPDF();
+
+
+    documento.setFontSize(18);
+
+    documento.text(
+        "BOUTIQUE MODA & ESTILO",
+        20,
+        20
+    );
+
+
+    documento.setFontSize(14);
+
+    documento.text(
+        nombre,
+        20,
+        30
+    );
+
+
+    let columnas =
+        Object.keys(
+            datos[nombre][0]
+        );
+
+
+    let filas =
+        datos[nombre].map(
+            elemento =>
+                columnas.map(
+                    columna =>
+                        elemento[columna] || ""
+                )
+        );
+
+
+    documento.autoTable({
+
+        head: [columnas],
+
+        body: filas,
+
+        startY: 40
+
+    });
+
+
+    documento.save(
+        nombre + ".pdf"
+    );
+
+}
+
+
+/* =====================================================
+WHATSAPP
+===================================================== */
+
+function whatsapp(nombre) {
+
+    let numero =
+        prompt(
+            "Número con código de país:\nEjemplo: 50255555555"
+        );
+
+
+    if (!numero) {
+        return;
+    }
+
+
+    numero =
+        numero
+        .replace(/\+/g, "")
+        .replace(/\s/g, "")
+        .replace(/-/g, "")
+        .replace(/\(/g, "")
+        .replace(/\)/g, "");
+
+
+    if (!/^\d+$/.test(numero)) {
+
+        alert(
+            "Número de teléfono inválido."
+        );
+
+        return;
+    }
+
+
+    let mensaje =
+        `👗 BOUTIQUE MODA & ESTILO\n\n` +
+        `Te comparto información de ${nombre}.`;
+
+
+    let url =
+        "https://wa.me/" +
+        numero +
+        "?text=" +
+        encodeURIComponent(mensaje);
+
+
+    window.open(
+        url,
+        "_blank"
+    );
+
+}
+
+</script>
+
+</body>
+</html>
